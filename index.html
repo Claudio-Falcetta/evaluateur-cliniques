@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Évaluateur de Cliniques d'Implants Capillaires</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #1a1a2e;
+            --deep-blue: #16213e;
+            --accent-blue: #0f3460;
+            --electric: #e94560;
+            --gold: #f4d160;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-400: #94a3b8;
+            --gray-600: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-blue) 50%, var(--accent-blue) 100%);
+            min-height: 100vh;
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        /* ========== LOGIN SCREEN ========== */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-blue) 50%, var(--accent-blue) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        #login-screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .login-container {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--electric), #c73e54);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.8rem;
+            box-shadow: 0 10px 40px rgba(233, 69, 96, 0.4);
+        }
+
+        .login-container h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            color: var(--light);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-container > p {
+            color: var(--gray-400);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--gray-200);
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.95rem 1.2rem;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder {
+            color: var(--gray-400);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--electric);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.15);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--electric), #c73e54);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+            margin-top: 0.5rem;
+            box-shadow: 0 4px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(233, 69, 96, 0.5);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.8rem;
+            color: var(--gray-400);
+            font-size: 0.8rem;
+        }
+
+        .secure-badge::before {
+            content: '🔒';
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        #main-content {
+            display: none;
+        }
+
+        #main-content.visible {
+            display: block;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 3rem 1.5rem 2rem;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--electric), transparent);
+        }
+
+        .header h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header > p {
+            color: var(--gray-400);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            color: var(--light);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            height: 8px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--electric), var(--gold));
+            border-radius: 50px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: var(--gray-400);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .question-card.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-category {
+            display: inline-block;
+            background: rgba(233, 69, 96, 0.2);
+            color: var(--electric);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .question-number {
+            color: var(--gray-400);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .question-hint {
+            color: var(--gray-400);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--electric);
+        }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .option {
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .option:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(233, 69, 96, 0.15);
+            border-color: var(--electric);
+        }
+
+        .option-radio {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--gray-400);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .option.selected .option-radio {
+            border-color: var(--electric);
+            background: var(--electric);
+        }
+
+        .option.selected .option-radio::after {
+            content: '✓';
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .option-text {
+            flex: 1;
+        }
+
+        .option-label {
+            font-weight: 500;
+            margin-bottom: 0.2rem;
+        }
+
+        .option-description {
+            font-size: 0.85rem;
+            color: var(--gray-400);
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: var(--light);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--electric), #c73e54);
+            color: white;
+            box-shadow: 0 4px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(233, 69, 96, 0.5);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Results */
+        #results {
+            display: none;
+        }
+
+        #results.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: rgba(255,255,255,0.05);
+            border: 4px solid;
+        }
+
+        .score-circle.excellent { border-color: var(--success); }
+        .score-circle.good { border-color: var(--gold); }
+        .score-circle.average { border-color: var(--warning); }
+        .score-circle.poor { border-color: var(--danger); }
+
+        .score-value {
+            font-family: 'Fraunces', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .score-circle.excellent .score-value { color: var(--success); }
+        .score-circle.good .score-value { color: var(--gold); }
+        .score-circle.average .score-value { color: var(--warning); }
+        .score-circle.poor .score-value { color: var(--danger); }
+
+        .score-label {
+            color: var(--gray-400);
+            font-size: 1rem;
+        }
+
+        .score-verdict {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .results-header.excellent .score-verdict { color: var(--success); }
+        .results-header.good .score-verdict { color: var(--gold); }
+        .results-header.average .score-verdict { color: var(--warning); }
+        .results-header.poor .score-verdict { color: var(--danger); }
+
+        /* Summary Box */
+        .summary-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-box h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .summary-text {
+            color: var(--gray-200);
+            line-height: 1.7;
+        }
+
+        /* Category Scores */
+        .category-scores {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-score-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 1.2rem;
+        }
+
+        .category-score-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .category-score-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category-score-value {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .category-score-value.high { color: var(--success); }
+        .category-score-value.medium { color: var(--gold); }
+        .category-score-value.low { color: var(--danger); }
+
+        .category-score-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 0.6rem;
+        }
+
+        .category-score-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+
+        .category-score-fill.high { background: var(--success); }
+        .category-score-fill.medium { background: var(--gold); }
+        .category-score-fill.low { background: var(--danger); }
+
+        .category-score-comment {
+            font-size: 0.85rem;
+            color: var(--gray-400);
+        }
+
+        /* Detailed Breakdown */
+        .breakdown-section {
+            margin-bottom: 2rem;
+        }
+
+        .breakdown-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .breakdown-item {
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .breakdown-question {
+            flex: 1;
+            font-size: 0.95rem;
+        }
+
+        .breakdown-score {
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .breakdown-score.high { background: rgba(74, 222, 128, 0.2); color: var(--success); }
+        .breakdown-score.medium { background: rgba(244, 209, 96, 0.2); color: var(--gold); }
+        .breakdown-score.low { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+        /* Restart Button */
+        .restart-section {
+            text-align: center;
+            padding-top: 1rem;
+        }
+
+        .btn-restart {
+            background: transparent;
+            border: 2px solid var(--electric);
+            color: var(--electric);
+            padding: 1rem 2.5rem;
+        }
+
+        .btn-restart:hover {
+            background: var(--electric);
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .header {
+                padding-top: 4rem;
+            }
+
+            .logout-btn {
+                top: 1rem;
+                right: 1rem;
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+
+            .question-text {
+                font-size: 1.2rem;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .score-value {
+                font-size: 2.8rem;
+            }
+
+            .login-container {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* Intro Screen */
+        #intro {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .intro-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .intro-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text {
+            color: var(--gray-400);
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+
+        .intro-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .intro-feature {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .intro-feature-icon {
+            font-size: 1.5rem;
+        }
+
+        .intro-feature-text {
+            font-size: 0.9rem;
+        }
+
+        .btn-start {
+            font-size: 1.1rem;
+            padding: 1rem 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== LOGIN SCREEN ========== -->
+    <div id="login-screen">
+        <div class="login-container">
+            <div class="login-icon">🔬</div>
+            <h1>Accès Réservé</h1>
+            <p>Évaluateur de Cliniques d'Implants Capillaires<br>Ressource du cours Muscle Café</p>
+            
+            <div class="error-message" id="error-msg">
+                ❌ Identifiant ou mot de passe incorrect
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Identifiant</label>
+                    <input type="text" id="username" name="username" placeholder="Entrez votre identifiant" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" placeholder="Entrez votre mot de passe" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="login-btn">Se connecter →</button>
+            </form>
+            
+            <div class="secure-badge">Accès sécurisé — Membres uniquement</div>
+        </div>
+    </div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div id="main-content">
+        <header class="header">
+            <button class="logout-btn" onclick="logout()">🚪 Déconnexion</button>
+            <h1>🔬 Évaluateur de Cliniques</h1>
+            <p>Implants capillaires — Posez-vous les bonnes questions avant de choisir</p>
+        </header>
+
+        <div class="container">
+            <!-- Intro Screen -->
+            <div id="intro" class="question-card active">
+                <div class="intro-icon">🏥</div>
+                <h2 class="intro-title">Évaluez objectivement une clinique d'implants capillaires</h2>
+                <p class="intro-text">
+                    Ce questionnaire vous aide à analyser une clinique selon des critères professionnels. 
+                    Répondez aux questions en vous basant sur les informations disponibles sur le site de la clinique et lors de vos échanges.
+                </p>
+                <div class="intro-features">
+                    <div class="intro-feature">
+                        <span class="intro-feature-icon">📋</span>
+                        <span class="intro-feature-text">15 questions essentielles</span>
+                    </div>
+                    <div class="intro-feature">
+                        <span class="intro-feature-icon">⭐</span>
+                        <span class="intro-feature-text">Note détaillée sur 10</span>
+                    </div>
+                    <div class="intro-feature">
+                        <span class="intro-feature-icon">💡</span>
+                        <span class="intro-feature-text">Analyse par catégorie</span>
+                    </div>
+                    <div class="intro-feature">
+                        <span class="intro-feature-icon">⚠️</span>
+                        <span class="intro-feature-text">Détection des red flags</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-start" onclick="startQuiz()">Commencer l'évaluation →</button>
+            </div>
+
+            <!-- Progress -->
+            <div id="progress-section" style="display: none;">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <p class="progress-text" id="progress-text">Question 1 sur 15</p>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container"></div>
+
+            <!-- Results -->
+            <div id="results">
+                <div class="results-header" id="results-header">
+                    <div class="score-circle" id="score-circle">
+                        <span class="score-value" id="score-value">0</span>
+                        <span class="score-label">sur 10</span>
+                    </div>
+                    <h2 class="score-verdict" id="score-verdict">En cours d'analyse...</h2>
+                </div>
+
+                <div class="summary-box">
+                    <h3>📝 Analyse globale</h3>
+                    <p class="summary-text" id="summary-text"></p>
+                </div>
+
+                <div class="category-scores" id="category-scores"></div>
+
+                <div class="breakdown-section">
+                    <h3 class="breakdown-title">📊 Détail par question</h3>
+                    <div id="breakdown-list"></div>
+                </div>
+
+                <div class="restart-section">
+                    <button class="btn btn-restart" onclick="restartQuiz()">🔄 Évaluer une autre clinique</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== AUTHENTIFICATION ==========
+        // Credentials encodés (obfuscation basique)
+        const _0x8b3d = ['bXVzY2xlY2FmZQ==', 'RXZhbHVhdGV1ckNsaW5pcXVlMjAyNiY='];
+        const validUser = atob(_0x8b3d[0]);
+        const validPass = atob(_0x8b3d[1]);
+
+        // Vérifier si déjà connecté (session storage)
+        if (sessionStorage.getItem('auth_evaluateur') === 'true') {
+            showMainContent();
+        }
+
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === validUser && password === validPass) {
+                sessionStorage.setItem('auth_evaluateur', 'true');
+                showMainContent();
+            } else {
+                document.getElementById('error-msg').classList.add('show');
+                document.getElementById('password').value = '';
+                setTimeout(() => {
+                    document.getElementById('error-msg').classList.remove('show');
+                }, 3000);
+            }
+        });
+
+        function showMainContent() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-content').classList.add('visible');
+        }
+
+        function logout() {
+            sessionStorage.removeItem('auth_evaluateur');
+            location.reload();
+        }
+
+        // ========== QUIZ DATA & LOGIC ==========
+        const questions = [
+            // CATÉGORIE: Première consultation
+            {
+                id: 1,
+                category: "Première consultation",
+                categoryIcon: "🩺",
+                question: "La clinique propose-t-elle une première consultation gratuite ?",
+                hint: "Une consultation offerte permet d'évaluer le sérieux de la clinique et d'obtenir un diagnostic personnalisé sans engagement.",
+                options: [
+                    { value: 3, label: "Oui, gratuite et complète", description: "Analyse du cuir chevelu, évaluation de la chute, plan de traitement" },
+                    { value: 2, label: "Oui, mais basique", description: "Simple échange sans analyse approfondie" },
+                    { value: 1, label: "Payante mais remboursable", description: "Déduite du prix si vous procédez à l'opération" },
+                    { value: 0, label: "Non ou information indisponible", description: "Aucune mention sur le site" }
+                ],
+                weight: 1,
+                maxScore: 3
+            },
+            {
+                id: 2,
+                category: "Première consultation",
+                categoryIcon: "🩺",
+                question: "L'analyse du cuir chevelu inclut-elle une évaluation de la zone donneuse ?",
+                hint: "La zone donneuse (arrière du crâne) détermine le nombre de greffons disponibles. Son évaluation est cruciale.",
+                options: [
+                    { value: 3, label: "Oui, avec trichoscopie ou équivalent", description: "Analyse détaillée avec appareil de diagnostic" },
+                    { value: 2, label: "Oui, examen visuel par le médecin", description: "Évaluation clinique sans appareil spécifique" },
+                    { value: 1, label: "Mentionné mais pas détaillé", description: "Information vague sur le site" },
+                    { value: 0, label: "Non mentionné", description: "Aucune information sur l'évaluation de la zone donneuse" }
+                ],
+                weight: 1.2,
+                maxScore: 3
+            },
+            {
+                id: 3,
+                category: "Première consultation",
+                categoryIcon: "🩺",
+                question: "La clinique propose-t-elle un plan pour préserver les cheveux natifs ?",
+                hint: "Une bonne clinique ne se contente pas de greffer, elle conseille aussi sur la préservation des cheveux restants (minoxidil, finastéride, PRP, etc.).",
+                options: [
+                    { value: 3, label: "Oui, plan complet de préservation", description: "Traitements complémentaires proposés et expliqués" },
+                    { value: 2, label: "Mentionné brièvement", description: "Évoqué mais sans détail" },
+                    { value: 1, label: "Uniquement sur demande", description: "Non mis en avant spontanément" },
+                    { value: 0, label: "Non, focus uniquement sur la greffe", description: "Aucune mention de traitements complémentaires" }
+                ],
+                weight: 1,
+                maxScore: 3
+            },
+
+            // CATÉGORIE: Transparence & Photos
+            {
+                id: 4,
+                category: "Transparence & Preuves",
+                categoryIcon: "📸",
+                question: "Y a-t-il des photos avant/après sur le site ?",
+                hint: "Les résultats visuels sont essentiels pour évaluer le travail de la clinique.",
+                options: [
+                    { value: 3, label: "Oui, nombreuses et variées", description: "Différents stades de calvitie, différents patients" },
+                    { value: 2, label: "Oui, quelques exemples", description: "Portfolio limité mais présent" },
+                    { value: 1, label: "Très peu ou cachées", description: "Difficile à trouver ou très peu de cas" },
+                    { value: 0, label: "Non, aucune photo", description: "Absence totale de résultats visuels" }
+                ],
+                weight: 1,
+                maxScore: 3
+            },
+            {
+                id: 5,
+                category: "Transparence & Preuves",
+                categoryIcon: "📸",
+                question: "Quelle est la qualité des photos avant/après ?",
+                hint: "Des photos professionnelles (même angle, même lumière, prises en clinique) sont un gage de sérieux.",
+                options: [
+                    { value: 3, label: "Qualité clinique professionnelle", description: "Même angle, même éclairage, fond neutre, prises en clinique" },
+                    { value: 2, label: "Correcte mais variable", description: "Mélange de photos pro et amateur" },
+                    { value: 1, label: "Photos de patients (selfies)", description: "Floues, angles différents, décors qui changent" },
+                    { value: 0, label: "Pas de photos ou très mauvaise qualité", description: "Impossible d'évaluer les résultats" }
+                ],
+                weight: 1.2,
+                maxScore: 3
+            },
+            {
+                id: 6,
+                category: "Transparence & Preuves",
+                categoryIcon: "📸",
+                question: "La clinique affiche-t-elle des avis patients vérifiables ?",
+                hint: "Google Reviews, Trustpilot, forums spécialisés (HairRestorationNetwork, etc.)",
+                options: [
+                    { value: 3, label: "Oui, nombreux avis vérifiables", description: "Google, Trustpilot, forums avec profils traçables" },
+                    { value: 2, label: "Quelques avis sur plateformes tierces", description: "Présence mais limitée" },
+                    { value: 1, label: "Uniquement témoignages sur leur site", description: "Non vérifiables indépendamment" },
+                    { value: 0, label: "Aucun avis trouvable", description: "Pas de trace de retours patients" }
+                ],
+                weight: 1,
+                maxScore: 3
+            },
+
+            // CATÉGORIE: Méthodes & Techniques
+            {
+                id: 7,
+                category: "Méthodes & Techniques",
+                categoryIcon: "⚙️",
+                question: "Les méthodes de greffe sont-elles expliquées sur le site ?",
+                hint: "FUE, FUT, DHI... Une bonne clinique explique les différentes techniques et leurs indications.",
+                options: [
+                    { value: 3, label: "Oui, explications détaillées", description: "Chaque méthode décrite avec ses avantages/inconvénients" },
+                    { value: 2, label: "Explications basiques", description: "Méthodes mentionnées sans détail approfondi" },
+                    { value: 1, label: "Juste les noms des techniques", description: "FUE/DHI mentionnés sans explication" },
+                    { value: 0, label: "Aucune information", description: "Les méthodes ne sont pas décrites" }
+                ],
+                weight: 1,
+                maxScore: 3
+            },
+            {
+                id: 8,
+                category: "Méthodes & Techniques",
+                categoryIcon: "⚙️",
+                question: "La clinique adapte-t-elle la méthode au cas du patient ?",
+                hint: "FUE/DHI pour Norwood 1-4, FUT pour cas avancés (Norwood 5+). Une approche personnalisée est essentielle.",
+                options: [
+                    { value: 3, label: "Oui, approche personnalisée claire", description: "La méthode est choisie selon le stade et les besoins" },
+                    { value: 2, label: "Plusieurs méthodes proposées", description: "Sans explication claire des critères de choix" },
+                    { value: 1, label: "Une seule méthode pour tous", description: "Pas d'adaptation au cas individuel" },
+                    { value: 0, label: "Information non disponible", description: "Impossible de savoir comment le choix est fait" }
+                ],
+                weight: 1.2,
+                maxScore: 3
+            },
+
+            // CATÉGORIE: Équipe médicale
+            {
+                id: 9,
+                category: "Équipe médicale",
+                categoryIcon: "👨‍⚕️",
+                question: "Les chirurgiens sont-ils identifiables sur le site ?",
+                hint: "Nom, photo, parcours... La transparence sur l'équipe est un critère majeur de confiance.",
+                options: [
+                    { value: 3, label: "Oui, profils complets", description: "Nom, photo, CV, diplômes, spécialisations" },
+                    { value: 2, label: "Noms et photos seulement", description: "Identité visible mais peu de détails" },
+                    { value: 1, label: "Mentionnés vaguement", description: "'Notre équipe de chirurgiens' sans noms" },
+                    { value: 0, label: "Aucune information", description: "Impossible de savoir qui opère — RED FLAG 🚩" }
+                ],
+                weight: 1.3,
+                maxScore: 3
+            },
+            {
+                id: 10,
+                category: "Équipe médicale",
+                categoryIcon: "👨‍⚕️",
+                question: "Quel est le niveau d'expérience des chirurgiens ?",
+                hint: "L'expérience en greffe capillaire spécifiquement (pas juste en chirurgie générale).",
+                options: [
+                    { value: 3, label: "10+ ans en greffe capillaire", description: "Expertise confirmée et spécialisée" },
+                    { value: 2, label: "5-10 ans d'expérience", description: "Expérience solide" },
+                    { value: 1, label: "1-5 ans d'expérience", description: "Relativement nouveau dans le domaine" },
+                    { value: 0, label: "Information non disponible", description: "Impossible de vérifier — RED FLAG 🚩" }
+                ],
+                weight: 1.5,
+                maxScore: 3
+            },
+            {
+                id: 11,
+                category: "Équipe médicale",
+                categoryIcon: "👨‍⚕️",
+                question: "Les techniciens/assistants sont-ils présentés ?",
+                hint: "Dans beaucoup de cliniques, ce sont les techniciens qui effectuent une partie de l'opération. Leur profil doit être traçable.",
+                options: [
+                    { value: 3, label: "Oui, profils détaillés disponibles", description: "Formation, expérience, parcours vérifiable (LinkedIn, etc.)" },
+                    { value: 2, label: "Mentionnés avec quelques infos", description: "Noms et formation générale" },
+                    { value: 1, label: "Évoqués sans détails", description: "'Équipe formée' sans preuves" },
+                    { value: 0, label: "Aucune information", description: "On ne sait pas qui intervient — RED FLAG 🚩" }
+                ],
+                weight: 1.2,
+                maxScore: 3
+            },
+            {
+                id: 12,
+                category: "Équipe médicale",
+                categoryIcon: "👨‍⚕️",
+                question: "Qui réalise l'opération concrètement ?",
+                hint: "Le chirurgien lui-même ou les techniciens ? Si techniciens, le chirurgien supervise-t-il ?",
+                options: [
+                    { value: 3, label: "Chirurgien réalise les étapes clés", description: "Extraction et/ou implantation par le médecin" },
+                    { value: 3, label: "Techniciens supervisés par chirurgien présent", description: "Le chirurgien est sur place et contrôle" },
+                    { value: 1, label: "Techniciens seuls, chirurgien 'disponible'", description: "Supervision à distance ou partielle" },
+                    { value: 0, label: "Information non claire", description: "Impossible de savoir qui fait quoi" }
+                ],
+                weight: 1.3,
+                maxScore: 3
+            },
+
+            // CATÉGORIE: Accréditations
+            {
+                id: 13,
+                category: "Accréditations",
+                categoryIcon: "🏆",
+                question: "La clinique ou ses médecins ont-ils des certifications reconnues ?",
+                hint: "ISHRS (International Society of Hair Restoration Surgery), diplômes universitaires spécialisés, etc.",
+                options: [
+                    { value: 3, label: "Oui, certifications internationales", description: "ISHRS, ABHRS, DIU spécialisé, etc." },
+                    { value: 2, label: "Certifications nationales", description: "Diplômes locaux reconnus" },
+                    { value: 1, label: "Diplôme médical général uniquement", description: "Médecin mais pas de spécialisation capillaire" },
+                    { value: 0, label: "Aucune certification mentionnée", description: "Pas de preuve de qualification spécifique" }
+                ],
+                weight: 1.1,
+                maxScore: 3
+            },
+
+            // CATÉGORIE: Suivi & Transparence tarifaire
+            {
+                id: 14,
+                category: "Suivi post-opératoire",
+                categoryIcon: "📅",
+                question: "Un suivi post-opératoire est-il inclus ?",
+                hint: "Consultations de contrôle à 1 semaine, 1 mois, 6 mois, 1 an sont essentielles.",
+                options: [
+                    { value: 3, label: "Oui, suivi complet inclus", description: "Plusieurs consultations sur 12 mois minimum" },
+                    { value: 2, label: "Suivi basique inclus", description: "1-2 consultations de contrôle" },
+                    { value: 1, label: "Suivi payant en supplément", description: "Non inclus dans le prix initial" },
+                    { value: 0, label: "Aucun suivi mentionné", description: "Pas d'information sur l'après-opération" }
+                ],
+                weight: 1.1,
+                maxScore: 3
+            },
+            {
+                id: 15,
+                category: "Transparence tarifaire",
+                categoryIcon: "💰",
+                question: "Le devis est-il détaillé et transparent ?",
+                hint: "Nombre de greffons, prix par greffon ou forfait clair, ce qui est inclus/exclu.",
+                options: [
+                    { value: 3, label: "Oui, devis très détaillé", description: "Nombre de greffons, détail des prestations, pas de frais cachés" },
+                    { value: 2, label: "Devis correct", description: "Prix global avec explication basique" },
+                    { value: 1, label: "Forfait flou", description: "Prix annoncé sans détail du contenu" },
+                    { value: 0, label: "Pas de devis avant engagement", description: "Opacité sur les prix — RED FLAG 🚩" }
+                ],
+                weight: 1,
+                maxScore: 3
+            }
+        ];
+
+        // State
+        let currentQuestion = 0;
+        let answers = {};
+        let quizStarted = false;
+
+        // DOM Elements
+        const introEl = document.getElementById('intro');
+        const progressSection = document.getElementById('progress-section');
+        const questionsContainer = document.getElementById('questions-container');
+        const resultsEl = document.getElementById('results');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+
+        // Start Quiz
+        function startQuiz() {
+            quizStarted = true;
+            introEl.classList.remove('active');
+            progressSection.style.display = 'block';
+            renderQuestions();
+            showQuestion(0);
+        }
+
+        // Render all questions
+        function renderQuestions() {
+            questionsContainer.innerHTML = questions.map((q, index) => `
+                <div class="question-card" id="question-${index}">
+                    <span class="question-category">${q.categoryIcon} ${q.category}</span>
+                    <p class="question-number">Question ${index + 1} sur ${questions.length}</p>
+                    <h2 class="question-text">${q.question}</h2>
+                    <p class="question-hint">${q.hint}</p>
+                    <div class="options">
+                        ${q.options.map((opt, optIndex) => `
+                            <div class="option" data-question="${index}" data-value="${opt.value}" data-index="${optIndex}" onclick="selectOption(this)">
+                                <div class="option-radio"></div>
+                                <div class="option-text">
+                                    <div class="option-label">${opt.label}</div>
+                                    ${opt.description ? `<div class="option-description">${opt.description}</div>` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" onclick="prevQuestion()" ${index === 0 ? 'style="visibility:hidden"' : ''}>← Précédent</button>
+                        <button class="btn btn-primary" id="next-btn-${index}" onclick="nextQuestion()" disabled>
+                            ${index === questions.length - 1 ? 'Voir les résultats →' : 'Suivant →'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Show specific question
+        function showQuestion(index) {
+            document.querySelectorAll('.question-card').forEach(card => card.classList.remove('active'));
+            document.getElementById(`question-${index}`).classList.add('active');
+            
+            // Update progress
+            const progress = ((index + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `Question ${index + 1} sur ${questions.length}`;
+            
+            currentQuestion = index;
+
+            // Restore selection if exists
+            if (answers[index] !== undefined) {
+                const options = document.querySelectorAll(`[data-question="${index}"]`);
+                options.forEach(opt => {
+                    if (parseInt(opt.dataset.index) === answers[index].optionIndex) {
+                        opt.classList.add('selected');
+                    }
+                });
+            }
+        }
+
+        // Select option
+        function selectOption(element) {
+            const questionIndex = parseInt(element.dataset.question);
+            const value = parseInt(element.dataset.value);
+            const optionIndex = parseInt(element.dataset.index);
+
+            // Remove previous selection
+            document.querySelectorAll(`[data-question="${questionIndex}"]`).forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Add selection
+            element.classList.add('selected');
+
+            // Store answer
+            answers[questionIndex] = {
+                value: value,
+                optionIndex: optionIndex,
+                optionLabel: questions[questionIndex].options[optionIndex].label
+            };
+
+            // Enable next button
+            document.getElementById(`next-btn-${questionIndex}`).disabled = false;
+        }
+
+        // Navigation
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                showQuestion(currentQuestion + 1);
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                showQuestion(currentQuestion - 1);
+            }
+        }
+
+        // Calculate and show results
+        function showResults() {
+            progressSection.style.display = 'none';
+            document.querySelectorAll('.question-card').forEach(card => card.classList.remove('active'));
+            
+            // Calculate scores
+            const results = calculateScores();
+            
+            // Display results
+            displayResults(results);
+            
+            resultsEl.classList.add('active');
+        }
+
+        function calculateScores() {
+            let totalWeightedScore = 0;
+            let totalMaxWeightedScore = 0;
+            
+            const categoryScores = {};
+            const questionDetails = [];
+
+            questions.forEach((q, index) => {
+                const answer = answers[index];
+                const score = answer ? answer.value : 0;
+                const maxScore = q.maxScore;
+                const weightedScore = score * q.weight;
+                const maxWeightedScore = maxScore * q.weight;
+
+                totalWeightedScore += weightedScore;
+                totalMaxWeightedScore += maxWeightedScore;
+
+                // Category aggregation
+                if (!categoryScores[q.category]) {
+                    categoryScores[q.category] = {
+                        icon: q.categoryIcon,
+                        score: 0,
+                        maxScore: 0,
+                        questions: []
+                    };
+                }
+                categoryScores[q.category].score += score;
+                categoryScores[q.category].maxScore += maxScore;
+                categoryScores[q.category].questions.push({
+                    question: q.question,
+                    score: score,
+                    maxScore: maxScore,
+                    answer: answer ? answer.optionLabel : 'Non répondu'
+                });
+
+                questionDetails.push({
+                    question: q.question,
+                    category: q.category,
+                    score: score,
+                    maxScore: maxScore,
+                    answer: answer ? answer.optionLabel : 'Non répondu'
+                });
+            });
+
+            const finalScore = (totalWeightedScore / totalMaxWeightedScore) * 10;
+
+            return {
+                finalScore: Math.round(finalScore * 10) / 10,
+                categoryScores,
+                questionDetails
+            };
+        }
+
+        function displayResults(results) {
+            const score = results.finalScore;
+            const scoreCircle = document.getElementById('score-circle');
+            const scoreValue = document.getElementById('score-value');
+            const scoreVerdict = document.getElementById('score-verdict');
+            const resultsHeader = document.getElementById('results-header');
+            const summaryText = document.getElementById('summary-text');
+
+            // Determine grade
+            let grade, verdictText, summaryContent;
+            if (score >= 8) {
+                grade = 'excellent';
+                verdictText = '✅ Clinique très fiable';
+                summaryContent = `Cette clinique obtient une excellente note de <strong>${score}/10</strong>. Elle remplit la grande majorité des critères de qualité et de transparence. Les informations sont claires, l'équipe est identifiable et expérimentée, et le processus semble professionnel. C'est un choix solide pour votre greffe capillaire. Nous vous recommandons tout de même de valider ces informations lors de votre première consultation.`;
+            } else if (score >= 6) {
+                grade = 'good';
+                verdictText = '👍 Clinique correcte';
+                summaryContent = `Cette clinique obtient une note de <strong>${score}/10</strong>. Elle présente de bons points mais certains aspects mériteraient plus de transparence. Avant de vous engager, nous vous conseillons de poser des questions spécifiques sur les points faibles identifiés ci-dessous. Une visite sur place et un échange approfondi avec l'équipe sont recommandés.`;
+            } else if (score >= 4) {
+                grade = 'average';
+                verdictText = '⚠️ Clinique à vérifier';
+                summaryContent = `Cette clinique obtient une note de <strong>${score}/10</strong>. Plusieurs critères importants ne sont pas remplis ou manquent de clarté. Cela ne signifie pas forcément que la clinique est mauvaise, mais le manque d'informations disponibles est préoccupant. Nous vous conseillons fortement de demander des précisions sur les points faibles et d'envisager d'autres options avant de prendre votre décision.`;
+            } else {
+                grade = 'poor';
+                verdictText = '🚩 Red flags détectés';
+                summaryContent = `Cette clinique obtient une note de <strong>${score}/10</strong>. De nombreux signaux d'alerte ont été identifiés : manque de transparence sur l'équipe, absence d'informations vérifiables, ou critères de qualité non remplis. <strong>Nous vous déconseillons fortement de procéder sans avoir obtenu des réponses claires</strong> à toutes vos questions. Envisagez sérieusement d'autres cliniques mieux notées.`;
+            }
+
+            // Apply styles
+            scoreCircle.className = `score-circle ${grade}`;
+            resultsHeader.className = `results-header ${grade}`;
+            scoreValue.textContent = score;
+            scoreVerdict.textContent = verdictText;
+            summaryText.innerHTML = summaryContent;
+
+            // Category scores
+            const categoryScoresEl = document.getElementById('category-scores');
+            categoryScoresEl.innerHTML = Object.entries(results.categoryScores).map(([name, data]) => {
+                const percentage = (data.score / data.maxScore) * 100;
+                const catScore = ((data.score / data.maxScore) * 10).toFixed(1);
+                let catGrade;
+                if (percentage >= 75) catGrade = 'high';
+                else if (percentage >= 50) catGrade = 'medium';
+                else catGrade = 'low';
+
+                const comment = getCategoryComment(name, percentage);
+
+                return `
+                    <div class="category-score-card">
+                        <div class="category-score-header">
+                            <span class="category-score-title">${data.icon} ${name}</span>
+                            <span class="category-score-value ${catGrade}">${catScore}/10</span>
+                        </div>
+                        <div class="category-score-bar">
+                            <div class="category-score-fill ${catGrade}" style="width: ${percentage}%"></div>
+                        </div>
+                        <p class="category-score-comment">${comment}</p>
+                    </div>
+                `;
+            }).join('');
+
+            // Question breakdown
+            const breakdownList = document.getElementById('breakdown-list');
+            breakdownList.innerHTML = results.questionDetails.map(detail => {
+                const percentage = (detail.score / detail.maxScore) * 100;
+                let scoreGrade;
+                if (percentage >= 75) scoreGrade = 'high';
+                else if (percentage >= 40) scoreGrade = 'medium';
+                else scoreGrade = 'low';
+
+                return `
+                    <div class="breakdown-item">
+                        <div class="breakdown-question">
+                            <strong>${detail.question}</strong><br>
+                            <span style="color: var(--gray-400); font-size: 0.85rem;">→ ${detail.answer}</span>
+                        </div>
+                        <span class="breakdown-score ${scoreGrade}">${detail.score}/${detail.maxScore}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getCategoryComment(category, percentage) {
+            const comments = {
+                "Première consultation": {
+                    high: "Excellent processus d'accueil et d'évaluation initiale.",
+                    medium: "Consultation correcte mais certains aspects pourraient être approfondis.",
+                    low: "Manque d'informations sur le processus de consultation initiale."
+                },
+                "Transparence & Preuves": {
+                    high: "Très bonne transparence avec des preuves visuelles de qualité.",
+                    medium: "Quelques preuves disponibles mais perfectibles.",
+                    low: "Manque cruel de preuves et de transparence sur les résultats."
+                },
+                "Méthodes & Techniques": {
+                    high: "Méthodes bien expliquées et adaptées aux patients.",
+                    medium: "Informations présentes mais incomplètes.",
+                    low: "Pas assez d'informations sur les techniques utilisées."
+                },
+                "Équipe médicale": {
+                    high: "Équipe clairement identifiée et expérimentée.",
+                    medium: "Quelques informations mais manque de détails importants.",
+                    low: "Grave manque de transparence sur l'équipe — point critique."
+                },
+                "Accréditations": {
+                    high: "Certifications reconnues qui attestent du sérieux.",
+                    medium: "Quelques qualifications mais pas de certification spécialisée.",
+                    low: "Aucune certification vérifiable mentionnée."
+                },
+                "Suivi post-opératoire": {
+                    high: "Suivi complet inclus, gage de sérieux.",
+                    medium: "Suivi présent mais limité.",
+                    low: "Manque d'informations sur l'accompagnement post-opératoire."
+                },
+                "Transparence tarifaire": {
+                    high: "Tarification claire et détaillée.",
+                    medium: "Prix annoncés mais manque de détails.",
+                    low: "Opacité sur les tarifs — soyez vigilant."
+                }
+            };
+
+            const level = percentage >= 75 ? 'high' : percentage >= 50 ? 'medium' : 'low';
+            return comments[category] ? comments[category][level] : "Évaluation de cette catégorie.";
+        }
+
+        // Restart
+        function restartQuiz() {
+            answers = {};
+            currentQuestion = 0;
+            quizStarted = false;
+            
+            resultsEl.classList.remove('active');
+            introEl.classList.add('active');
+            progressSection.style.display = 'none';
+            questionsContainer.innerHTML = '';
+        }
+    </script>
+</body>
+</html>
